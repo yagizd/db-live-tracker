@@ -8,6 +8,7 @@ import { useInterval } from "@/hooks/useInterval";
 interface Props {
   stopId: string;
   stopName: string;
+  onDeparturesChange?: (departures: Departure[]) => void;
 }
 
 function formatTime(iso: string | null): string {
@@ -15,7 +16,7 @@ function formatTime(iso: string | null): string {
   return new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
 }
 
-export default function DepartureBoard({ stopId, stopName }: Props) {
+export default function DepartureBoard({ stopId, stopName, onDeparturesChange }: Props) {
   const [departures, setDepartures] = useState<Departure[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +27,7 @@ export default function DepartureBoard({ stopId, stopName }: Props) {
       if (!res.ok) throw new Error(`Hata: ${res.status}`);
       const data = await res.json();
       setDepartures(data);
+      onDeparturesChange?.(data);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Bilinmeyen hata");

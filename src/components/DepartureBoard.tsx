@@ -106,7 +106,7 @@ export default function DepartureBoard({ stopId, stopName, filters, mode, onDepa
               {departures.map((d, i) => (
                 <tr key={`${d.tripId}-${i}`} className="hover:bg-gray-800 transition-colors">
                   <td className="px-4 py-3 font-medium text-white whitespace-nowrap">{d.line.name}</td>
-                  <td className="px-4 py-3 text-gray-300 max-w-xs truncate">{d.direction}</td>
+                  <td className="px-4 py-3 text-gray-300 max-w-xs truncate">{d.direction ?? d.provenance ?? "—"}</td>
                   <td className="px-4 py-3 text-gray-300 whitespace-nowrap font-mono hidden md:table-cell">{formatTime(d.plannedWhen)}</td>
                   <td className="px-4 py-3 text-gray-300 whitespace-nowrap font-mono">{formatTime(d.when)}</td>
                   <td className="px-4 py-3 whitespace-nowrap"><DelayBadge delay={d.delay} /></td>

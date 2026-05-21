@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+/* ─── Design tokens ──────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:           #0a0a0f;
+  --panel:        #111118;
+  --border:       #1e1e2a;
+  --text-primary: #e8e8f0;
+  --text-muted:   #5a5a72;
+  --accent:       #4a6cf7;
+  --accent-glow:  rgba(74, 108, 247, 0.15);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-mono: var(--font-dm-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-ibm-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* ─── Component helpers ──────────────────────────────────── */
+
+/* Station search dropdown item */
+.search-item {
+  border-left: 2px solid transparent;
+  transition: border-color 150ms, background 150ms;
+}
+.search-item:hover {
+  border-left-color: var(--accent);
+  background: rgba(74, 108, 247, 0.06);
+}
+
+/* Departure table row hover */
+.departure-row {
+  transition: background 150ms;
+}
+.departure-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+
+/* Map pin pulse ring */
+@keyframes pin-pulse {
+  0%   { transform: scale(1);   opacity: 0.35; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* ─── Accessibility ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

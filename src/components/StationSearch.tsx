@@ -13,6 +13,7 @@ export default function StationSearch({ onSelect }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -47,7 +48,6 @@ export default function StationSearch({ onSelect }: Props) {
     };
   }, [query]);
 
-  // Bug 3: dropdown açılınca input görünür kalsın
   useEffect(() => {
     if (results.length > 0) {
       inputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -63,41 +63,76 @@ export default function StationSearch({ onSelect }: Props) {
 
   return (
     <div className="relative w-full max-w-lg">
-      <label className="block text-sm font-medium text-gray-300 mb-1">İstasyon Ara</label>
+      <label
+        className="block text-xs font-medium uppercase tracking-widest mb-2"
+        style={{ color: "var(--text-muted)" }}
+      >
+        İstasyon
+      </label>
+
       <div className="relative">
         <input
           ref={inputRef}
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Örn: Berlin Hbf"
-          onBlur={() => setTimeout(() => { setResults([]); setOpen(false); }, 150)}
+          placeholder="İstasyon ara..."
+          onBlur={() => {
+            setFocused(false);
+            setTimeout(() => {
+              setResults([]);
+              setOpen(false);
+            }, 150);
+          }}
           onFocus={() => {
+            setFocused(true);
             setTimeout(() => {
               inputRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
             }, 300);
           }}
-          className="w-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-2.5 pr-10 text-white placeholder-gray-500 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full rounded-lg px-4 py-2.5 pr-10 text-sm outline-none transition-all duration-200"
+          style={{
+            background: "var(--bg)",
+            color: "var(--text-primary)",
+            border: focused ? "1px solid var(--accent)" : "1px solid var(--border)",
+            boxShadow: focused ? "0 0 0 3px var(--accent-glow)" : "none",
+          }}
         />
+
         {loading && (
           <div className="absolute right-3 top-1/2 -translate-y-1/2">
-            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            <div
+              className="w-4 h-4 rounded-full animate-spin"
+              style={{
+                border: "2px solid var(--accent)",
+                borderTopColor: "transparent",
+              }}
+            />
           </div>
         )}
       </div>
 
       {error && (
-        <p className="mt-1 text-sm text-red-600">{error}</p>
+        <p className="mt-1 text-xs text-red-400">{error}</p>
       )}
 
+      {/* Sonuç listesi — yukarı açılır */}
       {open && results.length > 0 && (
-        <ul onMouseDown={(e) => e.preventDefault()} className="absolute top-full left-0 right-0 mt-1 z-10 rounded-lg border border-gray-700 bg-gray-900 shadow-lg max-h-60 overflow-auto">
+        <ul
+          onMouseDown={(e) => e.preventDefault()}
+          className="absolute bottom-full left-0 right-0 mb-1 z-10 rounded-lg overflow-auto max-h-60 shadow-xl"
+          style={{
+            background: "var(--panel)",
+            border: "1px solid var(--border)",
+          }}
+        >
           {results.map((stop) => (
             <li key={stop.id}>
               <button
                 type="button"
                 onClick={() => handleSelect(stop)}
-                className="w-full text-left px-4 py-2.5 text-sm text-white hover:bg-gray-800 transition-colors"
+                className="search-item w-full text-left px-4 py-2.5 text-sm cursor-pointer"
+                style={{ color: "var(--text-primary)" }}
               >
                 {stop.name}
               </button>
@@ -106,8 +141,16 @@ export default function StationSearch({ onSelect }: Props) {
         </ul>
       )}
 
+      {/* Sonuç yok — yukarı açılır */}
       {open && results.length === 0 && !loading && (
-        <div className="absolute top-full left-0 right-0 mt-1 z-10 rounded-lg border border-gray-700 bg-gray-900 shadow-lg px-4 py-3 text-sm text-gray-400">
+        <div
+          className="absolute bottom-full left-0 right-0 mb-1 z-10 rounded-lg px-4 py-3 text-sm shadow-xl"
+          style={{
+            background: "var(--panel)",
+            border: "1px solid var(--border)",
+            color: "var(--text-muted)",
+          }}
+        >
           Sonuç bulunamadı.
         </div>
       )}

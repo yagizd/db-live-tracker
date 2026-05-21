@@ -77,7 +77,7 @@ export default function Home() {
 
       {/* Mobil harita overlay */}
       {mapOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div className="fixed inset-0 z-50 md:hidden bg-gray-950">
           <MapView station={selectedStop} departures={departures} />
           <button
             onClick={() => setMapOpen(false)}

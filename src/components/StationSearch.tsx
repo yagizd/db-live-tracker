@@ -120,7 +120,7 @@ export default function StationSearch({ onSelect }: Props) {
       {open && results.length > 0 && (
         <ul
           onMouseDown={(e) => e.preventDefault()}
-          className="absolute bottom-full left-0 right-0 mb-1 z-10 rounded-lg overflow-auto max-h-60 shadow-xl"
+          className="absolute top-full left-0 right-0 mt-1 z-50 rounded-lg overflow-auto max-h-60 shadow-xl"
           style={{
             background: "var(--panel)",
             border: "1px solid var(--border)",
@@ -144,7 +144,7 @@ export default function StationSearch({ onSelect }: Props) {
       {/* Sonuç yok — yukarı açılır */}
       {open && results.length === 0 && !loading && (
         <div
-          className="absolute bottom-full left-0 right-0 mb-1 z-10 rounded-lg px-4 py-3 text-sm shadow-xl"
+          className="absolute top-full left-0 right-0 mt-1 z-50 rounded-lg px-4 py-3 text-sm shadow-xl"
           style={{
             background: "var(--panel)",
             border: "1px solid var(--border)",
